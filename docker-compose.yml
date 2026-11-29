@@ -1,0 +1,15 @@
+services:
+  store-bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+    # Entrypoint chowns ./data for uid 10001 (bot) then drops privileges.
+    # Do NOT set `user:` here — entrypoint must start as root to chown the mount.
+    # FERNET_KEY must stay in .env / secrets — never bake into image or backups
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
